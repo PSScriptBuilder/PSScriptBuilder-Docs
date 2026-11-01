@@ -3861,6 +3861,7 @@ the following phases in order:</p>
 <li>Optionally backs up the existing output file</li>
 <li>Writes the final output file</li>
 <li>Optionally writes a source map sidecar alongside the output file</li>
+<li>Optionally validates the syntax of the output file</li>
 </ol>
 <p>The same phases, grouped:</p>
 <pre class="mermaid"><code>%%{init: {'flowchart': {'subGraphTitleMargin': {'top': 10, 'bottom': 10}}}}%%
@@ -3876,12 +3877,15 @@ flowchart TD
 
     C --&gt; D[Assemble Output]
     D --&gt; E[Write Result]
+    E --&gt; F[Validate Syntax]
 
     classDef failStyle stroke:#e53935,stroke-width:2px,stroke-dasharray: 3 3
-    C -.-&gt;|error| X[Build fails immediately]:::failStyle</code></pre>
-<p>This is a fail-fast pipeline: any step failing stops the build immediately, rather than
-producing partial output. See <a href="#error-handling">Error Handling</a> for what each failure looks like
-and how to resolve it.</p>
+    C -.-&gt;|error| X[Build fails, output file untouched]:::failStyle
+    F -.-&gt;|error| Y[Build fails, output file stays]:::failStyle</code></pre>
+<p>This is a fail-fast pipeline: any step failing stops the build immediately. A failure before the
+output file is written leaves it untouched; syntax validation is the one check that runs after
+the write. See <a href="#error-handling">Error Handling</a> for what each failure looks like and how to
+resolve it.</p>
 <hr />
 <h2 id="build-styles">Build Styles<a class="headerlink" href="#build-styles" title="Permanent link">&para;</a></h2>
 <p>Each style's example uses the same <code>MyProject</code> project from the
@@ -4440,10 +4444,10 @@ transformations:</p>
 deploying to production.</p>
 <hr />
 <h2 id="error-handling">Error Handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
-<p>A build that fails partway through is harder to diagnose than one that fails immediately — a
-half-written output file looks complete but silently omits components. PSScriptBuilder avoids
-this entirely: <code>Invoke-PSScriptBuilderBuild</code> throws on the first error encountered and never
-writes partial output.</p>
+<p>A build that fails partway through is harder to diagnose than one that fails immediately.
+<code>Invoke-PSScriptBuilderBuild</code> therefore throws on the first error it encounters. Syntax
+validation is the only check that runs after the output file is written; see
+<a href="#syntax-validation-failure">Syntax Validation Failure</a>.</p>
 <p>All errors are thrown as typed exceptions with detailed messages that include the affected
 component names and file paths. The most common error conditions, what causes them, and how
 to resolve them:</p>
@@ -4483,6 +4487,8 @@ graph to locate the cycle before running a build.</p>
 If the parse fails, the build throws:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>InvalidOperationException: Output syntax validation failed: &lt;parser error message&gt;
 </code></pre></div>
+<p>The output file stays at the output path, even though it failed validation. Open it to locate
+the reported problem.</p>
 <p><code>TypeNotFound</code> errors caused by external assemblies not loaded at build time are automatically
 filtered and do not fail validation. Use <code>-SkipSyntaxValidation</code> only when the output contains
 syntax that cannot be parsed at all by the PowerShell parser.</p>
