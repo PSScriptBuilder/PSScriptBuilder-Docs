@@ -3411,7 +3411,9 @@ configuration) with SemVer's starting defaults — <code>0.1.0</code>, build num
 timestamp/Git field left <code>$null</code> until explicitly refreshed. See
 <a href="../../guides/release-management/#1-set-up-the-release-data-file">Set Up the Release Data File</a>
 for the full resulting file and what each field means.</p>
-<p>Fails with an error if the file already exists, unless <code>-Force</code> is specified.</p>
+<p>Fails with an error if the file already exists, unless <code>-Force</code> is specified. A missing release
+directory is created. With <code>-Force</code>, the file is not overwritten if it was changed after the
+command read it.</p>
 <p>This cmdlet also supports <code>-WhatIf</code> and <code>-Confirm</code> (PowerShell's <code>ShouldProcess</code> pattern).</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
@@ -3443,7 +3445,9 @@ for the full resulting file and what each field means.</p>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <p>Returns the same hierarchical structure
 <a href="../Get-PSScriptBuilderReleaseData/"><code>Get-PSScriptBuilderReleaseData</code></a> returns by default,
-describing the newly created release data.</p>
+describing the newly created release data. It is currently also returned when <code>-WhatIf</code> is used
+or the confirmation is declined, although no file was written then; this is deprecated, and
+version 2.0.0 will return nothing in these two cases.</p>
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../guides/release-management/">Release Management Guide</a></li>

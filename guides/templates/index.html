@@ -3749,8 +3749,10 @@ placeholder per registered File collector; <code>Using</code> always shares a si
 across all registered Using collectors, in every mode (see <a href="../collectors/#using">Collectors
 Guide</a>):</p>
 <div class="highlight"><span class="filename">MyScript.ps1.template</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{{</span><span class="n">USING_STATEMENTS</span><span class="p">}}</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">{{</span><span class="n">FILE_CONTENTS</span><span class="p">}}</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">{{</span><span class="n">ORDERED_COMPONENTS</span><span class="p">}}</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">{{</span><span class="n">FILE_CONTENTS</span><span class="p">}}</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">{{</span><span class="n">ORDERED_COMPONENTS</span><span class="p">}}</span>
 </code></pre></div>
 <p>The combined placeholder's default name is <code>ORDERED_COMPONENTS</code> — see
 <a href="#using-a-custom-combined-placeholder-key">Using a Custom Combined Placeholder Key</a> to customize it.</p>

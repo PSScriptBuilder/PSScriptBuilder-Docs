@@ -4358,8 +4358,9 @@ sidecar <code>.sourcemap.json</code> next to the build's output after each succe
 </code></pre></div>
 <p>The sidecar path is stored in <code>$result.SourceMapPath</code> and shown by
 <code>Format-PSScriptBuilderBuildResult</code> when present. <code>-WriteSourceMap</code> is also available on
-<code>Watch-PSScriptBuilderProject</code> (Build mode), and can be enabled for every configuration-based
-build by setting <code>writeSourceMap: true</code> in <code>psscriptbuilder.config.json</code>.</p>
+<code>Watch-PSScriptBuilderProject</code> (Build mode). To control it from <code>psscriptbuilder.config.json</code>,
+pass the <code>writeSourceMap</code> field to the parameter in the build script; see
+<a href="../configuration/#passing-config-values-to-the-build">Passing Config Values to the Build</a>.</p>
 <p>See the <a href="../source-maps/">Source Maps Guide</a> for resolving output line numbers and
 <code>ErrorRecord</code>s back to source, translating Pester code coverage, and the full property
 reference for <code>PSScriptBuilderSourceLocation</code> and <code>PSScriptBuilderSourceCoverageResult</code>.</p>

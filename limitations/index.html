@@ -3194,6 +3194,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#warnings-not-collected-by-warningvariable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings Not Collected by -WarningVariable
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3272,6 +3283,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#warnings-not-collected-by-warningvariable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warnings Not Collected by -WarningVariable
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3338,8 +3360,10 @@ position that placeholder before any placeholder whose components depend on it:<
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="k">Function</span>                                     <span class="n">-IncludePath</span> <span class="s2">"src\Public"</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Template — DYNAMICALLY_LOADED must appear before APP_CLASSES</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{{</span><span class="n">DYNAMICALLY_LOADED</span><span class="p">}}</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">{{</span><span class="n">APP_CLASSES</span><span class="p">}}</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">{{</span><span class="n">APP_CLASSES</span><span class="p">}}</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
 </code></pre></div>
 <p>This workaround requires <strong>Free Mode</strong>. In Ordered Mode, individual Class, Enum, and Function
 placeholders are forbidden — dedicated collector keys have no effect there.</p>
@@ -3380,9 +3404,12 @@ that placeholder before any placeholder whose components the constant references
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="n">Class</span> <span class="n">-IncludePath</span> <span class="s2">"src\Classes"</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Template — CONSTANTS must appear after ENUM_DEFINITIONS, before CLASS_DEFINITIONS</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{{</span><span class="n">ENUM_DEFINITIONS</span><span class="p">}}</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">{{</span><span class="n">CONSTANTS</span><span class="p">}}</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{{</span><span class="n">CLASS_DEFINITIONS</span><span class="p">}}</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{{</span><span class="n">CONSTANTS</span><span class="p">}}</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">{{</span><span class="n">CLASS_DEFINITIONS</span><span class="p">}}</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
 </code></pre></div>
 <p>This workaround requires <strong>Free Mode</strong>, the same constraint as the dynamic type dependency
 workaround above.</p>
@@ -3426,6 +3453,33 @@ at that scale.</p>
 sub-modules, each with its own <code>psscriptbuilder.config.json</code> and build script. Each sub-module
 then builds only its own components, and the overall build time stays proportional to the
 size of each individual module rather than the total project size.</p>
+<hr />
+<h2 id="warnings-not-collected-by-warningvariable">Warnings Not Collected by -WarningVariable<a class="headerlink" href="#warnings-not-collected-by-warningvariable" title="Permanent link">&para;</a></h2>
+<p>Most PSScriptBuilder warnings are raised inside the module's internal classes. PowerShell does not
+pass warnings written inside class methods to the calling command's <code>-WarningVariable</code>, so the
+variable stays empty even though the warning is displayed. This follows from PowerShell's design:
+output streams are not part of class semantics (see
+<a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_classes_methods">about_Classes_Methods</a>).</p>
+<p><strong>Affected:</strong><br />
+<code>Invoke-PSScriptBuilderBuild</code>, <code>Watch-PSScriptBuilderProject</code>, <code>Update-PSScriptBuilderBumpFiles</code>,
+<code>Find-PSScriptBuilderUnusedComponent</code>, <code>Resolve-PSScriptBuilderSourceLocation</code>,
+<code>Get-PSScriptBuilderSourceCoverage</code></p>
+<p><strong>Not affected:</strong><br />
+The warnings are still displayed, and <code>-WarningAction</code>, <code>$WarningPreference</code> and stream
+redirection (<code>3&gt;&amp;1</code>) work as usual.</p>
+<p><strong>Implication:</strong><br />
+A script that checks <code>-WarningVariable</code> to detect warnings — for example to fail a CI build —
+does not see them.</p>
+<p><strong>Workaround:</strong><br />
+Redirect the warning stream and separate the warning records from the result:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$output</span>   <span class="p">=</span> <span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="nv">@buildParams</span> <span class="n">3</span><span class="p">&gt;&amp;</span><span class="n">1</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nv">$warnings</span> <span class="p">=</span> <span class="nv">$output</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-is</span> <span class="no">[System.Management.Automation.WarningRecord]</span> <span class="p">}</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nv">$result</span>   <span class="p">=</span> <span class="nv">$output</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-isnot</span> <span class="no">[System.Management.Automation.WarningRecord]</span> <span class="p">}</span>
+</code></pre></div>
+<p>To fail on the first warning instead, use <code>-WarningAction Stop</code>, which stops the command with a
+terminating error at that warning. <code>Invoke-PSScriptBuilderBuild</code> then writes no output script, and
+<code>Update-PSScriptBuilderBumpFiles</code> changes no bump file — except for the rare warning that a backup
+could not be deleted, which is raised after all files were written.</p>
 
 
 

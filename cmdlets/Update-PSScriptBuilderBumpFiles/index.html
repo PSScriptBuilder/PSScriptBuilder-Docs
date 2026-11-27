@@ -3389,9 +3389,14 @@
 <a href="../../guides/release-management/#12-apply-tokens-to-project-files">Apply Tokens to Project Files</a>
 for the full workflow, and <a href="../../guides/release-management/#7-configure-bump-files-simple-token-mode">Configure Bump Files</a>
 for how a file's tokens/patterns are set up in the first place.</p>
-<p>Before writing any change to disk, a backup of each target file is created; if an error occurs
-during processing, the originals are restored from their backups, leaving every project file in
-a consistent state.</p>
+<p>All changes are prepared first; nothing is written until every configured file has been read and
+processed. <code>-WhatIf</code> and <code>-Confirm</code> list every file that would change, and <code>-Confirm</code> asks only
+once. The files are then written together: if a file cannot be written, or was changed since the
+changes were prepared, every file already written is restored and the command fails — no project
+file is left partially updated. While writing, a backup of each file is kept next to it
+(<code>&lt;file&gt;.psscriptbuilder-backup</code>) and removed afterwards; a backup left by an interrupted run
+stops the next run that would change the file, before anything is changed. When no file would
+change, nothing is written and no confirmation is requested.</p>
 <p>A warning is emitted for any configured file whose entries all failed to match its current
 content — most commonly a Placeholder-mode entry with no Regex-mode fallback, already consumed by
 an earlier run. Add a Regex-mode entry (<a href="../../guides/release-management/#9-configure-bump-files-mixed-mode">Mixed Mode</a>)

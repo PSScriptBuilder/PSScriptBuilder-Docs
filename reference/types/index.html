@@ -4120,22 +4120,27 @@ element of
 <tr>
 <td><code>SourceLineNumber</code></td>
 <td><code>int</code></td>
-<td>1-based line in <code>SourceFile</code> that corresponds to <code>OutputLineNumber</code></td>
+<td>1-based line in <code>SourceFile</code> that corresponds to the resolved output line</td>
 </tr>
 <tr>
 <td><code>ComponentLineNumber</code></td>
 <td><code>int</code></td>
-<td>1-based line within the component's source block</td>
+<td>1-based line in <code>SourceFile</code> where the component begins</td>
 </tr>
 <tr>
 <td><code>OutputLineNumber</code></td>
 <td><code>int</code></td>
-<td>1-based line in the compiled output script</td>
+<td>1-based line in the compiled output script where the component begins</td>
 </tr>
 <tr>
 <td><code>Offset</code></td>
 <td><code>int</code></td>
-<td>Lines between <code>OutputLineNumber</code> and the component's first output line</td>
+<td>Lines between <code>OutputLineNumber</code> and the resolved output line (<code>0</code> for full source map entries)</td>
+</tr>
+<tr>
+<td><code>ComponentLineCount</code></td>
+<td><code>int</code></td>
+<td>Number of lines the component spans in the output script; <code>0</code> for source maps written by an earlier version</td>
 </tr>
 </tbody>
 </table>
@@ -4824,7 +4829,9 @@ state (<code>psscriptbuilder.releasedata.json</code>), and which project files r
 <code>PSScriptBuilderBumpFilesResult</code> describing which project files were updated. See the
 <a href="../../guides/release-management/">Release Management Guide</a> for the full workflow.</p>
 <h3 id="psscriptbuilderreleasedataresult">PSScriptBuilderReleaseDataResult<a class="headerlink" href="#psscriptbuilderreleasedataresult" title="Permanent link">&para;</a></h3>
-<p>Returned by <code>Update-PSScriptBuilderReleaseData</code>.</p>
+<p>Returned by <code>Update-PSScriptBuilderReleaseData</code>. The object describes the prepared update. It is
+currently also returned when <code>-WhatIf</code> is used or the confirmation is declined, although nothing
+was written then; this is deprecated, and version 2.0.0 will return nothing in these two cases.</p>
 <table>
 <thead>
 <tr>
@@ -4837,7 +4844,7 @@ state (<code>psscriptbuilder.releasedata.json</code>), and which project files r
 <tr>
 <td><code>TotalOperationsPerformed</code></td>
 <td><code>int</code></td>
-<td>Count of update operations performed</td>
+<td>Count of the operations requested by the parameters, whether or not they changed a value. Deprecated; will be removed in version 2.0.0.</td>
 </tr>
 <tr>
 <td><code>Changes</code></td>
@@ -4847,7 +4854,9 @@ state (<code>psscriptbuilder.releasedata.json</code>), and which project files r
 </tbody>
 </table>
 <h3 id="psscriptbuilderbumpfilesresult">PSScriptBuilderBumpFilesResult<a class="headerlink" href="#psscriptbuilderbumpfilesresult" title="Permanent link">&para;</a></h3>
-<p>Returned by <code>Update-PSScriptBuilderBumpFiles</code>.</p>
+<p>Returned by <code>Update-PSScriptBuilderBumpFiles</code>. The object describes the prepared changes. It is
+currently also returned when <code>-WhatIf</code> is used or the confirmation is declined, although no file
+was written then; this is deprecated, and version 2.0.0 will return nothing in these two cases.</p>
 <table>
 <thead>
 <tr>
@@ -4870,7 +4879,7 @@ state (<code>psscriptbuilder.releasedata.json</code>), and which project files r
 <tr>
 <td><code>BumpDetails</code></td>
 <td><code>PSCustomObject[]</code></td>
-<td>One entry per modified file: <code>Path</code>, and <code>ChangedItems</code> (<code>Pattern</code>, <code>Token</code>, <code>OldValue</code>, <code>NewValue</code>) — only present for files that changed</td>
+<td>One entry per modified file, in the configured order: <code>Path</code> (the file's full path), and <code>ChangedItems</code> (<code>Pattern</code>, <code>Token</code>, <code>OldValue</code>, <code>NewValue</code>) — only present for files that changed</td>
 </tr>
 </tbody>
 </table>

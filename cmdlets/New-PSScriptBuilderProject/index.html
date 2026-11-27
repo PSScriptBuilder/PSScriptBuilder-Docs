@@ -3455,7 +3455,7 @@ the configuration file, the build script, and the template.</p>
 <tr>
 <td><code>-Path</code></td>
 <td>string</td>
-<td>The directory in which to create the project folder. Defaults to the current working directory.</td>
+<td>The directory in which to create the project folder. Defaults to the current PowerShell location. A relative path is resolved against the current PowerShell location. A path on another provider's drive, such as <code>HKCU:</code>, is rejected.</td>
 </tr>
 <tr>
 <td><code>-IncludeReleaseManagement</code></td>
@@ -3478,7 +3478,7 @@ the configuration file, the build script, and the template.</p>
 <h3 id="scaffold-a-new-project">Scaffold a new project<a class="headerlink" href="#scaffold-a-new-project" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">New-PSScriptBuilderProject</span> <span class="n">-Name</span> <span class="s2">"MyProject"</span>
 </code></pre></div>
-<p>Creates a new project named "MyProject" in the current working directory, including the
+<p>Creates a new project named "MyProject" in the current PowerShell location, including the
 configuration file, a template, a build script, and sample source files.</p>
 <h3 id="scaffold-a-project-with-release-management">Scaffold a project with release management<a class="headerlink" href="#scaffold-a-project-with-release-management" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">New-PSScriptBuilderProject</span> <span class="n">-Name</span> <span class="s2">"MyModule"</span> <span class="n">-Path</span> <span class="s2">"C:\Projects"</span> <span class="n">-IncludeReleaseManagement</span>

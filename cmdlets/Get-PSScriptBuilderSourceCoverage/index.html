@@ -3375,7 +3375,8 @@ for the full setup, including why pointing <code>CodeCoverage.Path</code> at the
 <code>SourceMapPath</code>) or an explicit <code>-OutputPath</code> (sidecar path derived by appending
 <code>.sourcemap.json</code>) — mirroring <a href="../Resolve-PSScriptBuilderSourceLocation/"><code>Resolve-PSScriptBuilderSourceLocation</code></a>.</p>
 <p>A SHA-256 hash comparison against the output file detects a stale source map and emits a warning.
-Coverage entries referencing a file other than the build output, or falling outside any tracked
+If the output file cannot be read (missing, locked or no access), a warning says that staleness
+cannot be checked; the translation still proceeds, since it only needs the source map. Coverage entries referencing a file other than the build output, or falling outside any tracked
 component, are skipped and reported as one consolidated warning each.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>

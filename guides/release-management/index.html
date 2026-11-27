@@ -3881,7 +3881,7 @@ script from the updated sources.</p>
     A[1. Bump Version +&lt;br/&gt;Refresh Metadata] --&gt; B[2. Propagate to&lt;br/&gt;Project Files]
     B --&gt; C[3. Build Output&lt;br/&gt;Script]
 
-    Backup[Backup created first,&lt;br/&gt;restored automatically on error]
+    Backup[All files written together,&lt;br/&gt;restored automatically on error]
     B -.- Backup
 
     classDef safetyStyle stroke:#43a047,stroke-width:2px,stroke-dasharray: 2 2
@@ -3997,12 +3997,10 @@ for a readable summary of what changed:</p>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>  Old Value : 0.1.0
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>  New Value : 0.1.1
 </code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Automatic rollback on error</p>
-<p>If an error occurs while writing <code>psscriptbuilder.releasedata.json</code>, <code>Update-PSScriptBuilderReleaseData</code>
-automatically restores the original file. The release data is never left in a partially
-updated state.</p>
-</div>
+<p>The new release data is prepared and validated in memory before anything is written. If
+validation fails, or the file was changed in the meantime, the file stays untouched; if writing
+itself fails, its original content is restored. When the requested update changes nothing, the
+file is not written and no confirmation is requested.</p>
 <h4 id="3-update-build-and-git-metadata">3. Update Build and Git Metadata<a class="headerlink" href="#3-update-build-and-git-metadata" title="Permanent link">&para;</a></h4>
 <p>Before a release, it's often useful to record exactly when it was built and which Git commit
 and branch it came from.</p>
@@ -4017,7 +4015,8 @@ change:</p>
 <li><code>-UpdateGitDetails</code> populates the Git section</li>
 </ul>
 <p>To refresh the build section, <code>-UpdateBuildDetails</code> re-stamps the build timestamp and
-increments the build number:</p>
+increments the build number. All date and time values are taken from the current time in UTC,
+not from the local time zone, so <code>build.date</code> can differ from the local date by one day:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">Update-PSScriptBuilderReleaseData</span> <span class="n">-UpdateBuildDetails</span> <span class="p">|</span> <span class="nb">Format-PSScriptBuilderReleaseDataResult</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Category : Build
@@ -4225,6 +4224,10 @@ would otherwise have to be edited by hand on every release. The simplest way to 
 <a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">    </span><span class="p">]</span>
 <a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="p">}</span>
 </code></pre></div>
+<p>The letter case of a token name does not matter: <code>{{version}}</code> in a file is replaced like
+<code>{{VERSION}}</code>, and <code>"version"</code> in the <code>tokens</code> array names the same token as <code>"VERSION"</code>. For
+that reason a token may be listed only once in a <code>tokens</code> array — <code>["VERSION", "version"]</code> is
+rejected as an invalid configuration, which <code>Test-PSScriptBuilderBumpConfiguration</code> reports.</p>
 <p>After running <code>Update-PSScriptBuilderBumpFiles</code>, the placeholders are replaced with the
 actual values. As explained in the <a href="../templates/#4-combining-with-release-management-tokens">Templates Guide</a>,
 this mode only works once — on subsequent bumps, the placeholders are gone and the regex mode
@@ -4258,6 +4261,10 @@ is preserved as-is.</p>
 <p>Multiple items can target the same file, and the same path can appear more than once in
 <code>bumpFiles</code>. In both cases, all entries are applied sequentially to the same in-memory content
 before writing — making multi-phase processing possible.</p>
+<p>The same token may appear in several items, but only once in the <code>tokens</code> array of one item. To
+write the same value into two capture groups, use one item per capture group. Only the token
+name is matched without regard to letter case; the rest of a pattern must match the file exactly
+as written.</p>
 <h4 id="9-configure-bump-files-mixed-mode">9. Configure Bump Files — Mixed Mode<a class="headerlink" href="#9-configure-bump-files-mixed-mode" title="Permanent link">&para;</a></h4>
 <p>Simple Token Mode only works on the first bump, before any placeholder is replaced. Regex
 Pattern Mode only works once a real value already exists to match against. A single bump target
@@ -4423,12 +4430,12 @@ detailed change report:</p>
 <a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a>  Old Value : ModuleVersion = '0.1.0'
 <a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a>  New Value : ModuleVersion = '0.1.1'
 </code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Automatic backups before writing</p>
-<p>Before writing any changes to disk, <code>Update-PSScriptBuilderBumpFiles</code> creates a backup
-of each target file. If an error occurs during processing, the originals are restored
-from their backups, leaving all project files in a consistent state.</p>
-</div>
+<p>All changes are prepared before any file is written, and <code>-Confirm</code> asks only once, listing every
+file that will change. The files are then written together: before the first one is written, each
+file is checked for changes made since the preparation and copied to a backup next to it
+(<code>&lt;file&gt;.psscriptbuilder-backup</code>). If any step fails, every file already written is restored and
+the backups are removed — no project file is left partially updated. When no file would change,
+nothing is written and no confirmation is requested.</p>
 <h3 id="validating-and-running-a-release">Validating and Running a Release<a class="headerlink" href="#validating-and-running-a-release" title="Permanent link">&para;</a></h3>
 <p>Before running updates — especially in automated scripts — both configuration files should be
 validated. The following steps cover that check, then combine every previous step into one
@@ -4596,7 +4603,7 @@ tokens seen in <a href="#6-inspect-available-tokens">Inspect Available Tokens</a
 </tbody>
 </table>
 <h3 id="build-tokens">Build Tokens<a class="headerlink" href="#build-tokens" title="Permanent link">&para;</a></h3>
-<p>Tokens derived from the <code>build</code> section:</p>
+<p>Tokens derived from the <code>build</code> section. Date and time values are in UTC:</p>
 <table>
 <thead>
 <tr>
@@ -4793,7 +4800,8 @@ tokens seen in <a href="#6-inspect-available-tokens">Inspect Available Tokens</a
 <p class="admonition-title">Preview any change first with -WhatIf</p>
 <p>Every cmdlet in this guide that writes to disk — <code>New-PSScriptBuilderReleaseData</code>,
 <code>Update-PSScriptBuilderReleaseData</code>, and <code>Update-PSScriptBuilderBumpFiles</code> — supports
-<code>-WhatIf</code>, to preview what would change without writing anything.</p>
+<code>-WhatIf</code>, to preview which files would change without writing anything, and <code>-Confirm</code>, to
+decide once for all of them.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Use Get-PSScriptBuilderReleaseDataTokens to verify values</p>
@@ -4807,6 +4815,18 @@ before it propagates to project files.</p>
 <p>If your build template contains release token placeholders, <code>Update-PSScriptBuilderBumpFiles</code>
 must run before <code>Invoke-PSScriptBuilderBuild</code>. Otherwise, the build validator will
 report unknown placeholders and fail.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">A leftover backup stops the next run</p>
+<p>If a run is interrupted — for example, the process is killed while writing — or a backup
+cannot be deleted, a <code>&lt;file&gt;.psscriptbuilder-backup</code> file remains next to a bump file or the
+release data file. The next run that would change that file stops with an error naming the
+backup, without changing anything, because the backup may hold the only copy of the original
+content. Compare the backup with the file, keep the correct content, and delete the backup.</p>
+<p>Two cases look different. If the interruption left the release data file itself incomplete,
+the next run fails earlier, with "Failed to load release data" or an invalid JSON error that
+does not mention the backup — look for the backup next to the file. And a run that has
+nothing to change does not stop: the backup stays until the next run that changes the file.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Non-Git environments</p>

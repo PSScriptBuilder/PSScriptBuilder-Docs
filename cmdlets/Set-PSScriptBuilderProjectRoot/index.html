@@ -3365,9 +3365,9 @@
 <p>Explicitly sets the project root and caches it in <code>$Global:PSScriptBuilderProjectRoot</code> for every
 subsequent PSScriptBuilder operation in the session.</p>
 <p>Calling this cmdlet is optional — without it, the project root is auto-discovered by walking up
-from the current working directory until a directory containing <code>psscriptbuilder.config.json</code> is
+from the current PowerShell location until a directory containing <code>psscriptbuilder.config.json</code> is
 found. Call this instead when auto-discovery would fail or pick the wrong directory: in CI, or
-when a script's working directory differs from the project root. See
+when a script runs from a location outside the project. See
 <a href="../../guides/configuration/#project-root-discovery">Project Root Discovery</a> for the full
 auto-discovery behavior.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
@@ -3383,7 +3383,7 @@ auto-discovery behavior.</p>
 <tr>
 <td><code>-Path</code></td>
 <td>string</td>
-<td><strong>Required.</strong> The directory to set as the project root. Must already exist. Accepts pipeline input.</td>
+<td><strong>Required.</strong> The directory to set as the project root. Must already exist on a file system drive; a path on another provider's drive, such as <code>HKCU:</code>, is rejected. Wildcard characters are not interpreted, so a name such as <code>App[1]</code> is used as it is. Accepts pipeline input, including the output of <code>Get-Item</code> and <code>Get-ChildItem</code>.</td>
 </tr>
 </tbody>
 </table>

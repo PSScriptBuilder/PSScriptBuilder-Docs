@@ -3417,7 +3417,13 @@ in the source map at once.</p>
 <code>.sourcemap.json</code>).</p>
 <p>A SHA-256 hash comparison against the output file detects a stale source map — one written before
 the output was rebuilt without <code>-WriteSourceMap</code> again — and emits a warning, but resolution still
-proceeds using the (possibly outdated) data.</p>
+proceeds using the (possibly outdated) data. If the output file cannot be read (missing, locked or
+no access), a warning says that staleness cannot be checked; resolution still proceeds, since it
+only needs the source map.</p>
+<p>An <code>ErrorRecord</code> is only resolved if the error originated in the output script or in an unmodified
+copy of it. For an error raised elsewhere — e.g. in the calling build or test script, interactively,
+or in code loaded via <code>Invoke-Expression</code> — a warning is emitted and <code>$null</code> is returned, since its
+line number does not refer to the output script.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3446,7 +3452,7 @@ proceeds using the (possibly outdated) data.</p>
 <tr>
 <td><code>-ErrorRecord</code></td>
 <td><code>ErrorRecord</code></td>
-<td>An error whose <code>InvocationInfo.ScriptLineNumber</code> is resolved. Cannot be combined with <code>-LineNumber</code>.</td>
+<td>An error whose <code>InvocationInfo.ScriptLineNumber</code> is resolved. The error must originate in the output script or an unmodified copy of it. Cannot be combined with <code>-LineNumber</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -3474,7 +3480,7 @@ optional and mutually exclusive; passing both throws an <code>ArgumentException<
 </code></pre></div>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A single <a href="../../reference/types/#psscriptbuildersourcelocation"><code>PSScriptBuilderSourceLocation</code></a> (or <code>$null</code> if no component covers that line) when <code>-LineNumber</code> or <code>-ErrorRecord</code> is passed</li>
+<li>A single <a href="../../reference/types/#psscriptbuildersourcelocation"><code>PSScriptBuilderSourceLocation</code></a> (or <code>$null</code> if no component covers that line, or the error did not originate in the output script) when <code>-LineNumber</code> or <code>-ErrorRecord</code> is passed</li>
 <li>Every entry in the source map, as <code>PSScriptBuilderSourceLocation[]</code>, when neither is passed</li>
 </ul>
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>

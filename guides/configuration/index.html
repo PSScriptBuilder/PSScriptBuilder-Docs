@@ -3770,6 +3770,11 @@ fields with a clear error message identifying the unexpected key.</p>
 </tr>
 </tbody>
 </table>
+<p>None of these fields takes effect by itself: <code>Invoke-PSScriptBuilderBuild</code> does not read the
+configuration file. A field applies only when the build script reads it with
+<code>Get-PSScriptBuilderConfiguration</code> and passes it to the cmdlet, as shown in
+<a href="#passing-config-values-to-the-build">Passing Config Values to the Build</a>. The build script that
+<code>New-PSScriptBuilderProject</code> generates passes fixed paths and none of these fields.</p>
 <p>The following sections explain each field in more depth, including any special behavior and,
 where relevant, its corresponding <code>Invoke-PSScriptBuilderBuild</code> parameter.</p>
 <h3 id="outputpath"><code>outputPath</code><a class="headerlink" href="#outputpath" title="Permanent link">&para;</a></h3>
@@ -3806,8 +3811,8 @@ the backup directory. Set <code>backupEnabled</code> to <code>false</code> unles
 keep file backups.</p>
 </div>
 <p>The corresponding <a href="../../cmdlets/Invoke-PSScriptBuilderBuild/"><code>Invoke-PSScriptBuilderBuild</code></a>
-parameter is <code>-EnableBackup</code>. When calling the cmdlet directly, use
-<code>-EnableBackup:$config.Build.BackupEnabled</code> to pass the config value:</p>
+parameter is <code>-EnableBackup</code>. Pass the config value with
+<code>-EnableBackup:$config.Build.BackupEnabled</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="p">...</span> <span class="n">-EnableBackup</span><span class="p">:</span><span class="nv">$config</span><span class="p">.</span><span class="n">Build</span><span class="p">.</span><span class="n">BackupEnabled</span>
 </code></pre></div>
 <h3 id="syntaxvalidationenabled-optional-default-true"><code>syntaxValidationEnabled</code> <em>(optional, default: <code>true</code>)</em><a class="headerlink" href="#syntaxvalidationenabled-optional-default-true" title="Permanent link">&para;</a></h3>
@@ -3816,8 +3821,8 @@ enabled, the output script is parsed using the PowerShell parser. Any syntax err
 build with a clear message identifying the error.</p>
 <p>TypeNotFound errors — which occur when the output script references types from external
 assemblies not loaded during the build — are automatically ignored and do not fail the build.</p>
-<p>The corresponding cmdlet parameter is <code>-SkipSyntaxValidation</code>. When calling the cmdlet directly
-and you want to honour the config value, assign the negation to a variable first:</p>
+<p>The corresponding cmdlet parameter is <code>-SkipSyntaxValidation</code>. To pass the config value, assign
+the negation to a variable first:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">$skipSyntax</span> <span class="p">=</span> <span class="o">-not</span> <span class="nv">$config</span><span class="p">.</span><span class="n">Build</span><span class="p">.</span><span class="n">SyntaxValidationEnabled</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="p">...</span> <span class="n">-SkipSyntaxValidation</span><span class="p">:</span><span class="nv">$skipSyntax</span>
 </code></pre></div>
@@ -3885,7 +3890,7 @@ work identically, on any platform.</p>
 <hr />
 <h2 id="project-root-discovery">Project Root Discovery<a class="headerlink" href="#project-root-discovery" title="Permanent link">&para;</a></h2>
 <p>PSScriptBuilder discovers the project root automatically by searching upward from the current
-working directory until it finds a directory containing <code>psscriptbuilder.config.json</code>. This
+PowerShell location until it finds a directory containing <code>psscriptbuilder.config.json</code>. This
 means you can run build scripts from any subdirectory of your project and PSScriptBuilder will
 find the configuration file.</p>
 <p>If automatic discovery fails — for example in CI environments or when running from an unrelated

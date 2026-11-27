@@ -4199,7 +4199,8 @@ you which classes end up where:</p>
 <p>As explained above, the template must now reference these custom keys directly, in place of the
 type's usual <code>{{CLASS_DEFINITIONS}}</code> token:</p>
 <div class="highlight"><span class="filename">MyScript.ps1.template</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{{</span><span class="n">CORE_CLASSES</span><span class="p">}}</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">{{</span><span class="n">DOMAIN_CLASSES</span><span class="p">}}</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">{{</span><span class="n">DOMAIN_CLASSES</span><span class="p">}}</span>
 </code></pre></div>
 <p>They still don't escape the same uniqueness requirement, though — reusing one across two
 collectors hits the identical problem as the default-key collision above, just with a custom

@@ -3221,10 +3221,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#wrong-configuration-loaded-tokens-unreplaced-or-build-path-incorrect" class="md-nav__link">
+  <a href="#wrong-project-root-files-read-from-or-written-to-the-wrong-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wrong configuration loaded: tokens unreplaced or build path incorrect
+        Wrong project root: files read from or written to the wrong directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-issue-release-management-uses-the-first-project-of-the-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issue: release management uses the first project of the session
       
     </span>
   </a>
@@ -3236,6 +3247,17 @@
     <span class="md-ellipsis">
       
         Release data validation fails: git.branch or git.tag too short
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-issue-git-details-stay-unchanged-in-windows-powershell-51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issue: Git details stay unchanged in Windows PowerShell 5.1
       
     </span>
   </a>
@@ -3260,10 +3282,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#template-placeholder-not-replaced-remains-as-placeholdername-in-output" class="md-nav__link">
+  <a href="#unknown-template-placeholder-build-fails-with-template-validation-failed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Template placeholder not replaced: remains as {{PlaceholderName}} in output
+        Unknown template placeholder: build fails with "Template validation failed"
       
     </span>
   </a>
@@ -3271,10 +3293,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bump-files-not-updated-version_full-remains-in-template-after-bumping" class="md-nav__link">
+  <a href="#bump-writes-a-value-to-the-wrong-place-extra-capture-group-in-a-regex-pattern" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bump files not updated: {{VERSION_FULL}} remains in template after bumping
+        Bump writes a value to the wrong place: extra capture group in a regex pattern
       
     </span>
   </a>
@@ -3482,10 +3504,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#wrong-configuration-loaded-tokens-unreplaced-or-build-path-incorrect" class="md-nav__link">
+  <a href="#wrong-project-root-files-read-from-or-written-to-the-wrong-directory" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Wrong configuration loaded: tokens unreplaced or build path incorrect
+        Wrong project root: files read from or written to the wrong directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-issue-release-management-uses-the-first-project-of-the-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issue: release management uses the first project of the session
       
     </span>
   </a>
@@ -3497,6 +3530,17 @@
     <span class="md-ellipsis">
       
         Release data validation fails: git.branch or git.tag too short
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known-issue-git-details-stay-unchanged-in-windows-powershell-51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known issue: Git details stay unchanged in Windows PowerShell 5.1
       
     </span>
   </a>
@@ -3521,10 +3565,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#template-placeholder-not-replaced-remains-as-placeholdername-in-output" class="md-nav__link">
+  <a href="#unknown-template-placeholder-build-fails-with-template-validation-failed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Template placeholder not replaced: remains as {{PlaceholderName}} in output
+        Unknown template placeholder: build fails with "Template validation failed"
       
     </span>
   </a>
@@ -3532,10 +3576,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#bump-files-not-updated-version_full-remains-in-template-after-bumping" class="md-nav__link">
+  <a href="#bump-writes-a-value-to-the-wrong-place-extra-capture-group-in-a-regex-pattern" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Bump files not updated: {{VERSION_FULL}} remains in template after bumping
+        Bump writes a value to the wrong place: extra capture group in a regex pattern
       
     </span>
   </a>
@@ -3711,10 +3755,13 @@ automatically:</p>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>ComponentLineNumber : 18
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>OutputLineNumber    : 1042
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>Offset              : 0
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>ComponentLineCount  : 64
 </code></pre></div>
 <p>A warning is emitted if the output script has been modified since the source map was written.
 Resolution still proceeds but line numbers may be inaccurate — rebuild with <code>-WriteSourceMap</code>
 to refresh the sidecar.</p>
+<p>If the error was raised in a different script than the output script, a warning is emitted and no
+location is returned — its line number refers to that other script, not to the output.</p>
 <p>For the complete workflow including the configuration file option and full source map
 inspection, see <a href="../guides/source-maps/">Source Maps</a> in the Source Maps Guide.</p>
 <h3 id="code-coverage-reports-0-or-referenced-a-file-other-than-the-build-output">Code coverage reports 0% or "referenced a file other than the build output"<a class="headerlink" href="#code-coverage-reports-0-or-referenced-a-file-other-than-the-build-output" title="Permanent link">&para;</a></h3>
@@ -3762,8 +3809,10 @@ that placeholder before the placeholder whose components depend on it:</p>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="k">Function</span>                           <span class="n">-IncludePath</span> <span class="s2">"src\Public"</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Template — PLUGINS must appear before APP_CLASSES</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{{</span><span class="n">PLUGINS</span><span class="p">}}</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">{{</span><span class="n">APP_CLASSES</span><span class="p">}}</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{{</span><span class="n">APP_CLASSES</span><span class="p">}}</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">{{</span><span class="n">FUNCTION_DEFINITIONS</span><span class="p">}}</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Ordered Mode</p>
@@ -3780,21 +3829,32 @@ graph.</p>
 of this limitation.</p>
 <hr />
 <h2 id="configuration-and-session-errors">Configuration and session errors<a class="headerlink" href="#configuration-and-session-errors" title="Permanent link">&para;</a></h2>
-<h3 id="wrong-configuration-loaded-tokens-unreplaced-or-build-path-incorrect">Wrong configuration loaded: tokens unreplaced or build path incorrect<a class="headerlink" href="#wrong-configuration-loaded-tokens-unreplaced-or-build-path-incorrect" title="Permanent link">&para;</a></h3>
+<h3 id="wrong-project-root-files-read-from-or-written-to-the-wrong-directory">Wrong project root: files read from or written to the wrong directory<a class="headerlink" href="#wrong-project-root-files-read-from-or-written-to-the-wrong-directory" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong><br />
-After running one example (or project), a second run in the same
-PowerShell session produces errors such as unreplaced <code>{{VERSION_FULL}}</code> placeholders,
-or files are read from or written to the wrong directory.</p>
+After running one example (or project), a build for a second one in the same PowerShell session
+fails with an error such as <code>Template file not found</code>, naming a path in the first project.</p>
 <p><strong>Cause:</strong><br />
-PSScriptBuilder stores the project root as a process-level global
-(<code>$Global:PSScriptBuilderProjectRoot</code>). If <code>Set-PSScriptBuilderProjectRoot</code> was
-called earlier in the same session for a different directory, the cached value
-still points to the previous project.</p>
+The project root set with <code>Set-PSScriptBuilderProjectRoot</code> applies to the whole session
+(<code>$Global:PSScriptBuilderProjectRoot</code>). Changing the location does not change it.</p>
 <p><strong>Fix:</strong><br />
-Always run each project or example in a <strong>fresh PowerShell session</strong>, or
-call <code>Set-PSScriptBuilderProjectRoot</code> explicitly at the start of your script:</p>
+Call <code>Set-PSScriptBuilderProjectRoot</code> at the start of each build script:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">Set-PSScriptBuilderProjectRoot</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span>
 </code></pre></div>
+<p>For the release management cmdlets this is not enough; see the next entry.</p>
+<h3 id="known-issue-release-management-uses-the-first-project-of-the-session">Known issue: release management uses the first project of the session<a class="headerlink" href="#known-issue-release-management-uses-the-first-project-of-the-session" title="Permanent link">&para;</a></h3>
+<p><strong>Symptom:</strong><br />
+After release management was used for one project, a run for a second project in the same
+PowerShell session changes the first project instead: <code>Update-PSScriptBuilderReleaseData</code> raises
+the first project's version, and the second project's release data stays as it is.
+<code>Update-PSScriptBuilderBumpFiles</code> then writes the first project's version into the second
+project's files, or fails because it looks for the first project's bump files in the second
+project.</p>
+<p><strong>Cause:</strong><br />
+A known issue: the release management cmdlets keep the first project they are used with for the
+rest of the session. <code>Set-PSScriptBuilderProjectRoot</code> and a change of location do not change that.</p>
+<p><strong>Fix:</strong><br />
+Use a new PowerShell session for each project. Importing the module again, also with
+<code>Import-Module -Force</code>, does not help.</p>
 <h3 id="release-data-validation-fails-gitbranch-or-gittag-too-short">Release data validation fails: git.branch or git.tag too short<a class="headerlink" href="#release-data-validation-fails-gitbranch-or-gittag-too-short" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong><br />
 <code>Test-PSScriptBuilderReleaseData</code> reports:
@@ -3814,44 +3874,59 @@ Set unused git fields to <code>null</code>, not <code>""</code>:</p>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>Git fields are populated automatically when <code>Update-PSScriptBuilderReleaseData -UpdateGitDetails</code> is run in a Git repository.</p>
+<h3 id="known-issue-git-details-stay-unchanged-in-windows-powershell-51">Known issue: Git details stay unchanged in Windows PowerShell 5.1<a class="headerlink" href="#known-issue-git-details-stay-unchanged-in-windows-powershell-51" title="Permanent link">&para;</a></h3>
+<p><strong>Symptom:</strong><br />
+After <code>Update-PSScriptBuilderReleaseData -UpdateGitDetails</code>, the release data file still holds
+the commit and branch of an earlier run. The run reports no error; with <code>-Verbose</code> it shows
+"Git metadata could not be retrieved".</p>
+<p><strong>Cause:</strong><br />
+A known issue in Windows PowerShell 5.1: when the repository has no tag and the cmdlet runs with
+<code>-ErrorAction Stop</code>, or the calling script has set <code>$ErrorActionPreference = 'Stop'</code>, no Git
+detail is read. PowerShell 7 is not affected.</p>
+<p><strong>Fix:</strong><br />
+Create a tag before the run, for example for the previous release. Alternatively, run the release
+in PowerShell 7.</p>
 <hr />
 <h2 id="template-errors">Template errors<a class="headerlink" href="#template-errors" title="Permanent link">&para;</a></h2>
-<h3 id="template-placeholder-not-replaced-remains-as-placeholdername-in-output">Template placeholder not replaced: remains as {{PlaceholderName}} in output<a class="headerlink" href="#template-placeholder-not-replaced-remains-as-placeholdername-in-output" title="Permanent link">&para;</a></h3>
+<h3 id="unknown-template-placeholder-build-fails-with-template-validation-failed">Unknown template placeholder: build fails with "Template validation failed"<a class="headerlink" href="#unknown-template-placeholder-build-fails-with-template-validation-failed" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong><br />
-The generated output file still contains a literal <code>{{PlaceholderName}}</code>
-instead of the expected content.</p>
+The build stops with <code>Template validation failed: Found 1 unknown placeholder(s):
+{{PlaceholderName}}.</code> and writes no output file.</p>
 <p><strong>Cause:</strong><br />
 The placeholder name in the template does not match the <code>CollectionKey</code>
-of any registered collector. Matching is case-sensitive.</p>
+of any registered collector. Letter case does not matter.</p>
 <p><strong>Fix:</strong><br />
-Verify that the collector's <code>CollectionKey</code> matches the placeholder exactly.
+Verify that the collector's <code>CollectionKey</code> matches the placeholder. If the text is meant
+literally, escape it as <code>{{{{PlaceholderName}}}}</code>.
 Use <code>Get-PSScriptBuilderTemplateAnalysis</code> or <code>Test-PSScriptBuilderTemplate</code> to list
 all placeholders found in the template and compare them against the registered
 collectors:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">Test-PSScriptBuilderTemplate</span> <span class="n">-TemplatePath</span> <span class="nv">$templatePath</span> <span class="n">-ContentCollector</span> <span class="nv">$contentCollector</span>
 </code></pre></div>
-<h3 id="bump-files-not-updated-version_full-remains-in-template-after-bumping">Bump files not updated: {{VERSION_FULL}} remains in template after bumping<a class="headerlink" href="#bump-files-not-updated-version_full-remains-in-template-after-bumping" title="Permanent link">&para;</a></h3>
+<h3 id="bump-writes-a-value-to-the-wrong-place-extra-capture-group-in-a-regex-pattern">Bump writes a value to the wrong place: extra capture group in a regex pattern<a class="headerlink" href="#bump-writes-a-value-to-the-wrong-place-extra-capture-group-in-a-regex-pattern" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong><br />
-After running <code>Update-PSScriptBuilderBumpFiles</code>, the template still
-contains <code>{{VERSION_FULL}}</code> or <code>{{BUILD_DATE}}</code> and the subsequent build fails.</p>
+After <code>Update-PSScriptBuilderBumpFiles</code>, a value appears in another part of the matched text
+than intended — for example <code>Version=0.1.0</code> becomes <code>1.0.0=0.1.0</code>. The run reports no error and
+no warning.</p>
 <p><strong>Cause:</strong><br />
-The bump step ran in a different session from the one that set the
-project root, or the bumpconfig file path is relative and was resolved against
-the wrong working directory.</p>
+The pattern contains a capture group in addition to the ones meant for the tokens, such as
+<code>(Version|Ver)=({REGEX_VERSION_FULL})</code>. Tokens are assigned to capture groups by position, so
+the first token is written into the first group.</p>
 <p><strong>Fix:</strong><br />
-Ensure <code>Set-PSScriptBuilderProjectRoot</code> is called before any release
-management or bump cmdlets in the same script.</p>
+Write a group that is not meant for a token as a non-capturing group:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>(?:Version|Ver)=({REGEX_VERSION_FULL})
+</code></pre></div>
 <hr />
 <h2 id="diagnosing-your-environment">Diagnosing your environment<a class="headerlink" href="#diagnosing-your-environment" title="Permanent link">&para;</a></h2>
 <h3 id="how-do-i-check-which-version-of-psscriptbuilder-is-loaded">How do I check which version of PSScriptBuilder is loaded?<a class="headerlink" href="#how-do-i-check-which-version-of-psscriptbuilder-is-loaded" title="Permanent link">&para;</a></h3>
 <p>When reporting a bug or diagnosing unexpected behaviour, it helps to include the
 module version and runtime details. PSScriptBuilder exposes two read-only global
 variables after import:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c"># Module version, build number, Git commit details</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">$Global:PSScriptBuilderModuleInfo</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c"># PowerShell version, host application, computer name</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nv">$Global:PSScriptBuilderRuntimeInfo</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># Module version, build number, Git commit details</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nv">$Global:PSScriptBuilderModuleInfo</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c"># PowerShell version, host application, computer name</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nv">$Global:PSScriptBuilderRuntimeInfo</span>
 </code></pre></div>
 <p>Both variables are populated automatically when <code>using module PSScriptBuilder</code> is
 executed. Do not modify them directly.</p>
@@ -3865,20 +3940,20 @@ in the other, even though both point at the same user account. Both editions sta
 same persisted <code>PSModulePath</code> value at startup and layer their own default module folders on
 top of it, so you can permanently add one edition's module folder to the other's search path
 instead of installing PSScriptBuilder twice:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># 1. Read the current persistent PSModulePath for this user account — often empty by</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c">#    default, since most machines never set it explicitly</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nv">$currentPath</span> <span class="p">=</span> <span class="no">[Environment]</span><span class="p">::</span><span class="n">GetEnvironmentVariable</span><span class="p">(</span><span class="s1">'PSModulePath'</span><span class="p">,</span> <span class="s1">'User'</span><span class="p">)</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c"># 2. Append the PowerShell 7+ module folder, keeping whatever was already there</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">if</span> <span class="p">(</span><span class="nv">$currentPath</span><span class="p">)</span> <span class="p">{</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="nv">$newPath</span> <span class="p">=</span> <span class="s2">"$currentPath;$HOME\Documents\PowerShell\Modules"</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="p">}</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="k">else</span> <span class="p">{</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="nv">$newPath</span> <span class="p">=</span> <span class="s2">"$HOME\Documents\PowerShell\Modules"</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="p">}</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="c"># 3. Save it back, permanently, for this user account</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="no">[Environment]</span><span class="p">::</span><span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s1">'PSModulePath'</span><span class="p">,</span> <span class="nv">$newPath</span><span class="p">,</span> <span class="s1">'User'</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c"># 1. Read the current persistent PSModulePath for this user account — often empty by</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c">#    default, since most machines never set it explicitly</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nv">$currentPath</span> <span class="p">=</span> <span class="no">[Environment]</span><span class="p">::</span><span class="n">GetEnvironmentVariable</span><span class="p">(</span><span class="s1">'PSModulePath'</span><span class="p">,</span> <span class="s1">'User'</span><span class="p">)</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c"># 2. Append the PowerShell 7+ module folder, keeping whatever was already there</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="k">if</span> <span class="p">(</span><span class="nv">$currentPath</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="nv">$newPath</span> <span class="p">=</span> <span class="s2">"$currentPath;$HOME\Documents\PowerShell\Modules"</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="p">}</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="k">else</span> <span class="p">{</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="nv">$newPath</span> <span class="p">=</span> <span class="s2">"$HOME\Documents\PowerShell\Modules"</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="p">}</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="c"># 3. Save it back, permanently, for this user account</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="no">[Environment]</span><span class="p">::</span><span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s1">'PSModulePath'</span><span class="p">,</span> <span class="nv">$newPath</span><span class="p">,</span> <span class="s1">'User'</span><span class="p">)</span>
 </code></pre></div>
 <p>Run this once, from either edition, then open a new PowerShell window for it to take effect.
 From then on, a <code>-Scope CurrentUser</code> install done from either edition is visible to both.</p>

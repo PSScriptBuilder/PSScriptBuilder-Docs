@@ -3525,81 +3525,98 @@ Pass <code>-WriteSourceMap</code> to <code>Invoke-PSScriptBuilderBuild</code> an
 modified or rebuilt without <code>-WriteSourceMap</code> afterward,
 <code>Resolve-PSScriptBuilderSourceLocation</code> emits a warning before resolving — line numbers may
 no longer be accurate.</p>
+<p>The sidecar also records its format version. Source maps written by an earlier PSScriptBuilder
+version remain readable. A source map written in a newer, incompatible format is rejected with an
+error naming both format versions — update PSScriptBuilder, or rebuild with <code>-WriteSourceMap</code> to
+recreate it. A damaged source map (e.g. an empty or truncated file, or a missing or invalid field)
+is rejected in the same way, with an error naming the affected field or the parse error.</p>
 <p><code>-WriteSourceMap</code> is also available on <code>Watch-PSScriptBuilderProject</code> (Build mode). The
 sidecar is updated after every successful automatic rebuild.</p>
 <h3 id="enabling-via-configuration-file">Enabling via Configuration File<a class="headerlink" href="#enabling-via-configuration-file" title="Permanent link">&para;</a></h3>
-<p>To generate a source map for every configuration-based build, set <code>writeSourceMap</code> to <code>true</code>
-in <code>psscriptbuilder.config.json</code>:</p>
+<p>To control source maps from <code>psscriptbuilder.config.json</code>, set <code>writeSourceMap</code> to <code>true</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">"writeSourceMap"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">}</span>
 </code></pre></div>
-<p>This is equivalent to always passing <code>-WriteSourceMap</code> to <code>Invoke-PSScriptBuilderBuild</code>.</p>
+<p>The setting takes effect only when the build script passes it to the cmdlet, because
+<code>Invoke-PSScriptBuilderBuild</code> does not read the configuration file:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="p">...</span> <span class="n">-WriteSourceMap</span><span class="p">:</span><span class="nv">$config</span><span class="p">.</span><span class="n">Build</span><span class="p">.</span><span class="n">WriteSourceMap</span>
+</code></pre></div>
 <h2 id="resolving-source-locations">Resolving Source Locations<a class="headerlink" href="#resolving-source-locations" title="Permanent link">&para;</a></h2>
 <p>Once a source map exists, you can resolve output locations back to source in three ways —
 from a specific line number, from a caught error, or by listing every entry at once.</p>
 <h3 id="resolving-a-line-number">Resolving a Line Number<a class="headerlink" href="#resolving-a-line-number" title="Permanent link">&para;</a></h3>
 <p>To map a specific output line number back to its source, read the sidecar with
 <a href="../../cmdlets/Resolve-PSScriptBuilderSourceLocation/"><code>Resolve-PSScriptBuilderSourceLocation</code></a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="p">`</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">-OutputPath</span> <span class="s1">'build\Output\HRTools.ps1'</span> <span class="p">`</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">-LineNumber</span> <span class="n">41</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="p">`</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">-OutputPath</span> <span class="s1">'build\Output\HRTools.ps1'</span> <span class="p">`</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">-LineNumber</span> <span class="n">41</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ComponentName       : Get-EmployeeById
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ComponentType       : Function
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>SourceFile          : C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>SourceLineNumber    : 11
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>ComponentLineNumber : 1
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>OutputLineNumber    : 31
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Offset              : 10
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ComponentName       : Get-EmployeeById
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ComponentType       : Function
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>SourceFile          : C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>SourceLineNumber    : 11
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>ComponentLineNumber : 1
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>OutputLineNumber    : 31
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>Offset              : 10
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>ComponentLineCount  : 16
 </code></pre></div>
 <p><code>OutputLineNumber</code> is where <code>Get-EmployeeById</code> itself begins in the output — not the queried
 line. <code>Offset</code> is the distance from that start to line 41; adding it to <code>ComponentLineNumber</code>
-gives <code>SourceLineNumber</code>, the corresponding line inside the original source file.</p>
+gives <code>SourceLineNumber</code>, the corresponding line inside the original source file.
+<code>ComponentLineCount</code> is the component's length in the output (here lines 31-46). A line outside
+every component — such as template code between two placeholders — cannot be resolved; the
+cmdlet emits a warning and returns nothing instead of guessing. With a source map written by an
+earlier version, such a line is still attributed to the preceding component until the script is
+rebuilt with <code>-WriteSourceMap</code>.</p>
 <h3 id="resolving-an-errorrecord">Resolving an ErrorRecord<a class="headerlink" href="#resolving-an-errorrecord" title="Permanent link">&para;</a></h3>
 <p>The most common use case is tracing an error thrown when the output script is dot-sourced or
 executed. Pass the <code>$_</code> ErrorRecord directly — <code>Resolve-PSScriptBuilderSourceLocation</code>
 extracts the line number from <code>InvocationInfo.ScriptLineNumber</code> automatically:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">.</span> <span class="nv">$result</span><span class="p">.</span><span class="n">OutputPath</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nv">$employees</span> <span class="p">=</span> <span class="p">@(</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="nb">New-Employee</span> <span class="n">-Id</span> <span class="n">1</span> <span class="n">-FirstName</span> <span class="s1">'Anna'</span>  <span class="n">-LastName</span> <span class="s1">'Schmidt'</span> <span class="n">-Department</span> <span class="s1">'Engineering'</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="nb">New-Employee</span> <span class="n">-Id</span> <span class="n">2</span> <span class="n">-FirstName</span> <span class="s1">'James'</span> <span class="n">-LastName</span> <span class="s1">'Okafor'</span>  <span class="n">-Department</span> <span class="s1">'Finance'</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">try</span> <span class="p">{</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="nb">Get-EmployeeById</span> <span class="n">-Employees</span> <span class="nv">$employees</span> <span class="n">-Id</span> <span class="n">999</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="p">}</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="k">catch</span> <span class="p">{</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="nb">Write-Host</span> <span class="s2">"Error at output line </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">InvocationInfo</span><span class="p">.</span><span class="n">ScriptLineNumber</span><span class="p">)</span><span class="s2">: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="nv">$result</span> <span class="p">|</span> <span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="n">-ErrorRecord</span> <span class="nv">$_</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="p">}</span>
-</code></pre></div>
-<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Error at output line 43: Employee with Id 999 was not found.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">.</span> <span class="nv">$result</span><span class="p">.</span><span class="n">OutputPath</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>ComponentName       : Get-EmployeeById
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ComponentType       : Function
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>SourceFile          : C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>SourceLineNumber    : 13
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>ComponentLineNumber : 1
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>OutputLineNumber    : 31
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>Offset              : 12
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nv">$employees</span> <span class="p">=</span> <span class="p">@(</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nb">New-Employee</span> <span class="n">-Id</span> <span class="n">1</span> <span class="n">-FirstName</span> <span class="s1">'Anna'</span>  <span class="n">-LastName</span> <span class="s1">'Schmidt'</span> <span class="n">-Department</span> <span class="s1">'Engineering'</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nb">New-Employee</span> <span class="n">-Id</span> <span class="n">2</span> <span class="n">-FirstName</span> <span class="s1">'James'</span> <span class="n">-LastName</span> <span class="s1">'Okafor'</span>  <span class="n">-Department</span> <span class="s1">'Finance'</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">try</span> <span class="p">{</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="nb">Get-EmployeeById</span> <span class="n">-Employees</span> <span class="nv">$employees</span> <span class="n">-Id</span> <span class="n">999</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="p">}</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">catch</span> <span class="p">{</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="nb">Write-Host</span> <span class="s2">"Error at output line </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">InvocationInfo</span><span class="p">.</span><span class="n">ScriptLineNumber</span><span class="p">)</span><span class="s2">: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">Exception</span><span class="p">.</span><span class="n">Message</span><span class="p">)</span><span class="s2">"</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    <span class="nv">$result</span> <span class="p">|</span> <span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="n">-ErrorRecord</span> <span class="nv">$_</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Error at output line 43: Employee with Id 999 was not found.
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ComponentName       : Get-EmployeeById
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ComponentType       : Function
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>SourceFile          : C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>SourceLineNumber    : 13
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>ComponentLineNumber : 1
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>OutputLineNumber    : 31
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>Offset              : 12
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>ComponentLineCount  : 16
 </code></pre></div>
 <p><code>Get-EmployeeById</code> throws when no employee matches the given <code>Id</code> — line 13 of the source file
 is exactly the <code>throw</code> statement. The cmdlet accepts a <code>PSScriptBuilderBuildResult</code> from the
 pipeline, so no separate <code>-OutputPath</code> is needed when the build result is in scope.</p>
+<p>The error must have originated in the output script itself (or an unmodified copy of it). If it
+was raised in a different script — for example in your own test script that calls into the
+output — its line number refers to that script, so the cmdlet emits a warning and returns nothing.</p>
 <h3 id="inspecting-the-full-source-map">Inspecting the Full Source Map<a class="headerlink" href="#inspecting-the-full-source-map" title="Permanent link">&para;</a></h3>
 <p>To verify the final component order in the output — or just see everything the source map
 recorded at once — omit <code>-LineNumber</code> and <code>-ErrorRecord</code> to retrieve every entry as a
 formatted table:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="p">|</span> <span class="nb">Format-Table</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Resolve-PSScriptBuilderSourceLocation</span> <span class="p">|</span> <span class="nb">Format-Table</span>
 </code></pre></div>
-<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>ComponentName    ComponentType SourceFile
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>-------------    ------------- ----------
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Person           Class         C:\Projects\HRTools\src\Classes\Person.ps1
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>Employee         Class         C:\Projects\HRTools\src\Classes\Employee.ps1
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Get-EmployeeById Function      C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>New-Employee     Function      C:\Projects\HRTools\src\Functions\New-Employee.ps1
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ComponentName    ComponentType SourceFile
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>-------------    ------------- ----------
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Person           Class         C:\Projects\HRTools\src\Classes\Person.ps1
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Employee         Class         C:\Projects\HRTools\src\Classes\Employee.ps1
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Get-EmployeeById Function      C:\Projects\HRTools\src\Functions\Get-EmployeeById.ps1
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>New-Employee     Function      C:\Projects\HRTools\src\Functions\New-Employee.ps1
 </code></pre></div>
 <p>The order matches the topological sort — both classes before either function, <code>Person</code> before
 <code>Employee</code> since it inherits from it — the same guarantee described in the
@@ -3621,25 +3638,25 @@ nothing useful, since it never sees any of the source files execute.</p>
 the output, then translate the result back to source.</p>
 <h3 id="1-build-with-a-source-map">1. Build with a Source Map<a class="headerlink" href="#1-build-with-a-source-map" title="Permanent link">&para;</a></h3>
 <p>A source map is required to translate the results back in Step 3:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nv">$result</span> <span class="p">=</span> <span class="nb">New-PSScriptBuilderContentCollector</span> <span class="p">|</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="n">Class</span>    <span class="n">-IncludePath</span> <span class="s1">'src\Classes'</span>   <span class="p">|</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="k">Function</span> <span class="n">-IncludePath</span> <span class="s1">'src\Functions'</span> <span class="p">|</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="p">`</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        <span class="n">-TemplatePath</span> <span class="s1">'build\Templates\HRTools.ps1.template'</span> <span class="p">`</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        <span class="n">-OutputPath</span>   <span class="s1">'build\Output\HRTools.ps1'</span> <span class="p">`</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="n">-WriteSourceMap</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">$result</span> <span class="p">=</span> <span class="nb">New-PSScriptBuilderContentCollector</span> <span class="p">|</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="n">Class</span>    <span class="n">-IncludePath</span> <span class="s1">'src\Classes'</span>   <span class="p">|</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="nb">Add-PSScriptBuilderCollector</span> <span class="n">-Type</span> <span class="k">Function</span> <span class="n">-IncludePath</span> <span class="s1">'src\Functions'</span> <span class="p">|</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="nb">Invoke-PSScriptBuilderBuild</span> <span class="p">`</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="n">-TemplatePath</span> <span class="s1">'build\Templates\HRTools.ps1.template'</span> <span class="p">`</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>        <span class="n">-OutputPath</span>   <span class="s1">'build\Output\HRTools.ps1'</span> <span class="p">`</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>        <span class="n">-WriteSourceMap</span>
 </code></pre></div>
 <h3 id="2-run-pester-with-codecoveragepath-pointed-at-the-built-output">2. Run Pester with CodeCoverage.Path Pointed at the Built Output<a class="headerlink" href="#2-run-pester-with-codecoveragepath-pointed-at-the-built-output" title="Permanent link">&para;</a></h3>
 <p>Point <code>CodeCoverage.Path</code> at the build's output script, not at the source tree:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">Import-Module</span> <span class="n">-Name</span> <span class="n">Pester</span> <span class="n">-MinimumVersion</span> <span class="n">5</span><span class="p">.</span><span class="n">0</span> <span class="n">-Force</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nv">$config</span> <span class="p">=</span> <span class="no">[PesterConfiguration]</span><span class="p">::</span><span class="k">Default</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="nv">$config</span><span class="p">.</span><span class="n">Run</span><span class="p">.</span><span class="n">Path</span>             <span class="p">=</span> <span class="s1">'tests'</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="nv">$config</span><span class="p">.</span><span class="n">Run</span><span class="p">.</span><span class="n">PassThru</span>         <span class="p">=</span> <span class="nv">$true</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="nv">$config</span><span class="p">.</span><span class="n">CodeCoverage</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="nv">$true</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="nv">$config</span><span class="p">.</span><span class="n">CodeCoverage</span><span class="p">.</span><span class="n">Path</span>    <span class="p">=</span> <span class="nv">$result</span><span class="p">.</span><span class="n">OutputPath</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
-<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nv">$pesterResult</span> <span class="p">=</span> <span class="nb">Invoke-Pester</span> <span class="n">-Configuration</span> <span class="nv">$config</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">Import-Module</span> <span class="n">-Name</span> <span class="n">Pester</span> <span class="n">-MinimumVersion</span> <span class="n">5</span><span class="p">.</span><span class="n">0</span> <span class="n">-Force</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nv">$config</span> <span class="p">=</span> <span class="no">[PesterConfiguration]</span><span class="p">::</span><span class="k">Default</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nv">$config</span><span class="p">.</span><span class="n">Run</span><span class="p">.</span><span class="n">Path</span>             <span class="p">=</span> <span class="s1">'tests'</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="nv">$config</span><span class="p">.</span><span class="n">Run</span><span class="p">.</span><span class="n">PassThru</span>         <span class="p">=</span> <span class="nv">$true</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nv">$config</span><span class="p">.</span><span class="n">CodeCoverage</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="nv">$true</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="nv">$config</span><span class="p">.</span><span class="n">CodeCoverage</span><span class="p">.</span><span class="n">Path</span>    <span class="p">=</span> <span class="nv">$result</span><span class="p">.</span><span class="n">OutputPath</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="nv">$pesterResult</span> <span class="p">=</span> <span class="nb">Invoke-Pester</span> <span class="n">-Configuration</span> <span class="nv">$config</span>
 </code></pre></div>
 <p><code>[PesterConfiguration]</code> is only available once Pester 5 or later is loaded — if an older
 Pester version is already loaded in the session, <code>-MinimumVersion 5.0 -Force</code> ensures the
@@ -3653,18 +3670,18 @@ in Troubleshooting if you run into this.</p>
 <p>To translate the raw, output-line-based coverage result from Step 2 back to per-source-file
 aggregates, read the sidecar written in Step 1 with
 <a href="../../cmdlets/Get-PSScriptBuilderSourceCoverage/"><code>Get-PSScriptBuilderSourceCoverage</code></a>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Get-PSScriptBuilderSourceCoverage</span> <span class="n">-CodeCoverage</span> <span class="nv">$pesterResult</span><span class="p">.</span><span class="n">CodeCoverage</span> <span class="p">|</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="nb">Format-PSScriptBuilderSourceCoverage</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Get-PSScriptBuilderSourceCoverage</span> <span class="n">-CodeCoverage</span> <span class="nv">$pesterResult</span><span class="p">.</span><span class="n">CodeCoverage</span> <span class="p">|</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="nb">Format-PSScriptBuilderSourceCoverage</span>
 </code></pre></div>
 <p><code>SourceFile</code> is shown relative to the project root — falling back to the original absolute
 path for a file outside it, e.g. a collector <code>IncludePath</code> pointed at a network share.</p>
-<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>SourceFile                                    Coverage  Hit/Total
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>--------------------------------------------  --------  ---------
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>src\Classes\Person.ps1                         100.0 %        2/2
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>src\Classes\Employee.ps1                       100.0 %        2/2
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>src\Functions\Get-EmployeeById.ps1              71.4 %        5/7
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>src\Functions\New-Employee.ps1                 100.0 %        1/1
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>src\Functions\Get-EmployeesByDepartment.ps1      0.0 %        0/4
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>SourceFile                                    Coverage  Hit/Total
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>--------------------------------------------  --------  ---------
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>src\Classes\Person.ps1                         100.0 %        2/2
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>src\Classes\Employee.ps1                       100.0 %        2/2
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>src\Functions\Get-EmployeeById.ps1              71.4 %        5/7
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>src\Functions\New-Employee.ps1                 100.0 %        1/1
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>src\Functions\Get-EmployeesByDepartment.ps1      0.0 %        0/4
 </code></pre></div>
 <p>Add <code>-Detailed</code> to additionally list every distinct source line not covered by any test beneath
 its file — useful when deciding where to add a test next, rather than only knowing which file
@@ -3673,18 +3690,18 @@ needs attention.</p>
 each line is only listed once; consecutive lines are collapsed into a single range, and long
 lists wrap at a fixed width with a hanging indent so a badly-fragmented file doesn't produce
 one unreadably long line:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Get-PSScriptBuilderSourceCoverage</span> <span class="n">-CodeCoverage</span> <span class="nv">$pesterResult</span><span class="p">.</span><span class="n">CodeCoverage</span> <span class="p">|</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="nb">Format-PSScriptBuilderSourceCoverage</span> <span class="n">-Detailed</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nv">$result</span> <span class="p">|</span> <span class="nb">Get-PSScriptBuilderSourceCoverage</span> <span class="n">-CodeCoverage</span> <span class="nv">$pesterResult</span><span class="p">.</span><span class="n">CodeCoverage</span> <span class="p">|</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="nb">Format-PSScriptBuilderSourceCoverage</span> <span class="n">-Detailed</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>SourceFile                                   Coverage  Hit/Total
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>-------------------------------------------  --------  ---------
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>src\Classes\Person.ps1                        100.0 %        2/2
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>src\Classes\Employee.ps1                      100.0 %        2/2
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>src\Functions\Get-EmployeeById.ps1             71.4 %        5/7
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>  uncovered: lines 12-13
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>src\Functions\New-Employee.ps1                100.0 %        1/1
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>src\Functions\Get-EmployeesByDepartment.ps1     0.0 %        0/4
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>  uncovered: entire file
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>SourceFile                                   Coverage  Hit/Total
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>-------------------------------------------  --------  ---------
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>src\Classes\Person.ps1                        100.0 %        2/2
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>src\Classes\Employee.ps1                      100.0 %        2/2
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>src\Functions\Get-EmployeeById.ps1             71.4 %        5/7
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>  uncovered: lines 12-13
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>src\Functions\New-Employee.ps1                100.0 %        1/1
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>src\Functions\Get-EmployeesByDepartment.ps1     0.0 %        0/4
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>  uncovered: entire file
 </code></pre></div>
 <p>A file at 0% coverage shows <code>uncovered: entire file</code> instead of enumerating every line -
 enumerating would always resolve to "the whole file" at that point, which the <code>Coverage</code>

@@ -4580,10 +4580,12 @@ crosses the collector boundary.</p>
 Whether the resulting script is valid depends entirely on which placeholder comes first in the
 template:</p>
 <div class="highlight"><span class="filename">Correct template order</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{{</span><span class="n">CORE_CLASSES</span><span class="p">}}</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">{{</span><span class="n">DOMAIN_CLASSES</span><span class="p">}}</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{{</span><span class="n">DOMAIN_CLASSES</span><span class="p">}}</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Incorrect template order — fails when the script is loaded</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{{</span><span class="n">DOMAIN_CLASSES</span><span class="p">}}</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="p">{{</span><span class="n">CORE_CLASSES</span><span class="p">}}</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">{{</span><span class="n">CORE_CLASSES</span><span class="p">}}</span>
 </code></pre></div>
 <p>PowerShell resolves a base class the moment the <code>class DerivedClass : BaseClass</code> statement is
 <em>parsed</em>, so the wrong order fails immediately when the script loads, with

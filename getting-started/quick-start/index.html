@@ -3387,7 +3387,7 @@ PSScriptBuilder resolves the dependencies and assembles that file automatically.
 <p>With the module imported, scaffold a new project:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">New-PSScriptBuilderProject</span> <span class="n">-Name</span> <span class="s2">"MyProject"</span>
 </code></pre></div>
-<p>By default, the project folder is created in the current working directory. To create it
+<p>By default, the project folder is created in the current PowerShell location. To create it
 somewhere else, pass <code>-Path</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">New-PSScriptBuilderProject</span> <span class="n">-Name</span> <span class="s2">"MyProject"</span> <span class="n">-Path</span> <span class="s2">"C:\Projects"</span>
 </code></pre></div>
@@ -3428,6 +3428,8 @@ points them at the source directories, and runs the build:</p>
 <code>Employee</code>, spanning three different collectors. It's a feature, not a problem to fix: see
 <a href="../../tutorials/building-your-first-project/#6-run-the-build">Building Your First Project</a> for
 the full explanation.</p>
+<p><code>Time</code> differs from run to run. <code>Size</code> depends on the line endings of your platform, which the
+generated files use: 734 bytes with CRLF line endings, 702 bytes with LF line endings.</p>
 <p>The build output is written to <code>build\Output\MyProject.ps1</code>.</p>
 <hr />
 <h2 id="step-3-run-the-generated-script">Step 3 — Run the Generated Script<a class="headerlink" href="#step-3-run-the-generated-script" title="Permanent link">&para;</a></h2>
@@ -3528,8 +3530,9 @@ project root, and two extra lines in the generated template:</p>
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
 <a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>...
 </code></pre></div>
-<p>The release script also builds the project — producing the same warning and Build Summary
-shown in <a href="#step-2-run-the-build">Run the Build</a>.</p>
+<p>The release script also builds the project — producing the same warning and a Build Summary
+like the one in <a href="#step-2-run-the-build">Run the Build</a>. <code>Size</code> is larger, because the template
+holds two more lines: 791 bytes with CRLF line endings, 756 bytes with LF line endings.</p>
 <p>The generated <code>psscriptbuilder.bumpconfig.json</code> is pre-configured for repeatable releases: it
 finds the <code># Version:</code> and <code># Timestamp:</code> lines already written into the template and updates
 them with the real values, on every run. See
