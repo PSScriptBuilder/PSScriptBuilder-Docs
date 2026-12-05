@@ -4505,9 +4505,11 @@ or <a href="../../cmdlets/Add-PSScriptBuilderCollector/">Cmdlet Reference: Add-P
 for the full parameter table.</p>
 <h3 id="file-resolution-rules">File Resolution Rules<a class="headerlink" href="#file-resolution-rules" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Relative paths are resolved against the project root — see the
-  <a href="../configuration/#project-root-discovery">Configuration Guide</a> for how that's determined and
-  how to override it</li>
+<li>Relative paths are resolved against the project root when the collector is created, and the
+  collector stores the full paths. Setting another project root afterwards does not move the
+  collector to another project — see the
+  <a href="../configuration/#project-root-discovery">Configuration Guide</a> for how the root is determined
+  and how to override it</li>
 <li>A non-existent <code>-IncludePath</code> produces a <strong>warning</strong> at collector creation time — the
   collector is still created to support scenarios where the directory is generated later.
   At collection time (when the build runs), a still-missing path throws an <code>IOException</code>.</li>

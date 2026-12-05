@@ -3232,17 +3232,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#known-issue-release-management-uses-the-first-project-of-the-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Known issue: release management uses the first project of the session
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#release-data-validation-fails-gitbranch-or-gittag-too-short" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3508,17 +3497,6 @@
     <span class="md-ellipsis">
       
         Wrong project root: files read from or written to the wrong directory
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#known-issue-release-management-uses-the-first-project-of-the-session" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Known issue: release management uses the first project of the session
       
     </span>
   </a>
@@ -3840,21 +3818,6 @@ The project root set with <code>Set-PSScriptBuilderProjectRoot</code> applies to
 Call <code>Set-PSScriptBuilderProjectRoot</code> at the start of each build script:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">Set-PSScriptBuilderProjectRoot</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span>
 </code></pre></div>
-<p>For the release management cmdlets this is not enough; see the next entry.</p>
-<h3 id="known-issue-release-management-uses-the-first-project-of-the-session">Known issue: release management uses the first project of the session<a class="headerlink" href="#known-issue-release-management-uses-the-first-project-of-the-session" title="Permanent link">&para;</a></h3>
-<p><strong>Symptom:</strong><br />
-After release management was used for one project, a run for a second project in the same
-PowerShell session changes the first project instead: <code>Update-PSScriptBuilderReleaseData</code> raises
-the first project's version, and the second project's release data stays as it is.
-<code>Update-PSScriptBuilderBumpFiles</code> then writes the first project's version into the second
-project's files, or fails because it looks for the first project's bump files in the second
-project.</p>
-<p><strong>Cause:</strong><br />
-A known issue: the release management cmdlets keep the first project they are used with for the
-rest of the session. <code>Set-PSScriptBuilderProjectRoot</code> and a change of location do not change that.</p>
-<p><strong>Fix:</strong><br />
-Use a new PowerShell session for each project. Importing the module again, also with
-<code>Import-Module -Force</code>, does not help.</p>
 <h3 id="release-data-validation-fails-gitbranch-or-gittag-too-short">Release data validation fails: git.branch or git.tag too short<a class="headerlink" href="#release-data-validation-fails-gitbranch-or-gittag-too-short" title="Permanent link">&para;</a></h3>
 <p><strong>Symptom:</strong><br />
 <code>Test-PSScriptBuilderReleaseData</code> reports:

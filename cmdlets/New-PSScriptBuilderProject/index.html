@@ -3450,7 +3450,7 @@ the configuration file, the build script, and the template.</p>
 <tr>
 <td><code>-Name</code></td>
 <td>string</td>
-<td><strong>Required.</strong> The name of the project to scaffold. Used to derive file and directory names.</td>
+<td><strong>Required.</strong> The name of the project to scaffold. Used to derive file and directory names. It must not contain control characters, any of the characters <code>" $ ' * / : &lt; &gt; ? [ \ ]</code> <code>`</code> <code>&#124;</code> or typographic quotation marks, must not end with a space or a dot, has at most 64 characters and is not a device name reserved by Windows, such as <code>CON</code> or <code>NUL</code>.</td>
 </tr>
 <tr>
 <td><code>-Path</code></td>

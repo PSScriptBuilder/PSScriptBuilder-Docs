@@ -3890,7 +3890,7 @@ resolve it.</p>
 <h2 id="build-styles">Build Styles<a class="headerlink" href="#build-styles" title="Permanent link">&para;</a></h2>
 <p>Each style's example uses the same <code>MyProject</code> project from the
 <a href="../../getting-started/quick-start/">Quick Start</a> — if you haven't read it yet, start there.
-All paths are relative to the project root (<code>$Global:PSScriptBuilderProjectRoot</code>), see
+All paths are relative to the project root, see
 <a href="../configuration/">Configuration</a> for setup.</p>
 <p>PSScriptBuilder supports multiple styles for setting up a build — choose based on how much
 control and readability you need:</p>
@@ -4461,11 +4461,10 @@ to resolve them:</p>
 <p>A collector accepts any path at creation time — path validation only happens at runtime,
 when <code>Invoke-PSScriptBuilderBuild</code> triggers collection. If an <code>-IncludePath</code> directory does
 not exist, the build fails with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>IOException: Path not found: C:\MyProject\src\Classes (original: src\Classes)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>IOException: Path not found: C:\MyProject\src\Classes
 </code></pre></div>
-<p>The message shows both the resolved absolute path and the original value you passed, which
-makes it easy to spot a typo or a missing directory. Verify that the path exists relative
-to the project root and that <code>Set-PSScriptBuilderProjectRoot</code> was called before the build.</p>
+<p>The message shows the full path that was searched. Verify that the directory exists and that
+<code>Set-PSScriptBuilderProjectRoot</code> was called before the collector was created.</p>
 <h3 id="component-name-conflict">Component Name Conflict<a class="headerlink" href="#component-name-conflict" title="Permanent link">&para;</a></h3>
 <p>A class and a function with the same name within the same project are explicitly forbidden.
 PSScriptBuilder uses component names as graph node keys — a collision would cause silent

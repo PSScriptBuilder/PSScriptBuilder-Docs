@@ -3679,6 +3679,9 @@ your project root to generate the file with all required fields pre-filled:</p>
 <p>To create the file in a specific directory:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">New-PSScriptBuilderConfiguration</span> <span class="n">-Path</span> <span class="s2">"C:\Projects\MyProject"</span>
 </code></pre></div>
+<p>Without <code>-Path</code> the file goes to the project root set with <code>Set-PSScriptBuilderProjectRoot</code>, if
+one is set, otherwise to the current location. If a root is set and the current location lies
+outside of it, the cmdlet warns before it writes.</p>
 <hr />
 <h2 id="file-structure">File Structure<a class="headerlink" href="#file-structure" title="Permanent link">&para;</a></h2>
 <p><code>psscriptbuilder.config.json</code> has two top-level sections: <code>build</code> and <code>release</code>.</p>
@@ -3892,7 +3895,8 @@ work identically, on any platform.</p>
 <p>PSScriptBuilder discovers the project root automatically by searching upward from the current
 PowerShell location until it finds a directory containing <code>psscriptbuilder.config.json</code>. This
 means you can run build scripts from any subdirectory of your project and PSScriptBuilder will
-find the configuration file.</p>
+find the configuration file. The search runs at every command, and a root found this way is not
+kept: after a change of location, the next command works on the project of the new location.</p>
 <p>If automatic discovery fails — for example in CI environments or when running from an unrelated
 directory — set the project root explicitly:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">Set-PSScriptBuilderProjectRoot</span> <span class="n">-Path</span> <span class="nv">$PSScriptRoot</span>
@@ -3902,9 +3906,10 @@ resolves to the directory of the currently running script, which is usually the 
 <hr />
 <h2 id="reading-the-configuration">Reading the Configuration<a class="headerlink" href="#reading-the-configuration" title="Permanent link">&para;</a></h2>
 <p>Use <a href="../../cmdlets/Get-PSScriptBuilderConfiguration/"><code>Get-PSScriptBuilderConfiguration</code></a> to
-load the configuration into a structured object. The returned object exposes three properties:
-<code>ConfigFileName</code> (the name of the config file), <code>Build</code> (build options), and <code>Release</code>
-(release options):</p>
+load the configuration into a structured object. The returned object exposes five properties:
+<code>ProjectRoot</code> (the project root the configuration was loaded from), <code>ConfigFilePath</code> (the full
+path of the config file), <code>ConfigFileName</code> (the name of the config file), <code>Build</code> (build
+options), and <code>Release</code> (release options):</p>
 <div class="highlight"><span class="filename">Structured output</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nv">$config</span> <span class="p">=</span> <span class="nb">Get-PSScriptBuilderConfiguration</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nv">$config</span><span class="p">.</span><span class="n">ConfigFileName</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
@@ -3931,15 +3936,18 @@ load the configuration into a structured object. The returned object exposes thr
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">Name</span>                           <span class="n">Value</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">----</span>                           <span class="p">-----</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">ReleaseDataFile</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">releasedata</span><span class="p">.</span><span class="n">json</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">ReleaseBumpConfigFile</span>          <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">bumpconfig</span><span class="p">.</span><span class="n">json</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">BuildTemplatePath</span>              <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Templates</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">BuildOutputPath</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Output</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">BuildBackupPath</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Output</span><span class="p">\</span><span class="n">Backup</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">BuildOrderedComponentsKey</span>      <span class="n">ORDERED_COMPONENTS</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">BuildBackupEnabled</span>             <span class="n">False</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">BuildSyntaxValidationEnabled</span>   <span class="n">True</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">BuildWriteSourceMap</span>            <span class="n">False</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">ProjectRoot</span>                    <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">ConfigFilePath</span>                 <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">config</span><span class="p">.</span><span class="n">json</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">ConfigFileName</span>                 <span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">config</span><span class="p">.</span><span class="n">json</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">ReleaseDataFile</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">releasedata</span><span class="p">.</span><span class="n">json</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="n">ReleaseBumpConfigFile</span>          <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">psscriptbuilder</span><span class="p">.</span><span class="n">bumpconfig</span><span class="p">.</span><span class="n">json</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="n">BuildOutputPath</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Output</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">BuildTemplatePath</span>              <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Templates</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">BuildBackupPath</span>                <span class="n">C</span><span class="p">:\</span><span class="n">Projects</span><span class="p">\</span><span class="n">MyProject</span><span class="p">\</span><span class="n">build</span><span class="p">\</span><span class="n">Output</span><span class="p">\</span><span class="n">Backup</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="n">BuildOrderedComponentsKey</span>      <span class="n">ORDERED_COMPONENTS</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="n">BuildBackupEnabled</span>             <span class="n">False</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="n">BuildSyntaxValidationEnabled</span>   <span class="n">True</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="n">BuildWriteSourceMap</span>            <span class="n">False</span>
 </code></pre></div>
 <p>The next section shows how a loaded configuration's structured object is used to drive a build.</p>
 <hr />

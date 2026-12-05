@@ -3410,6 +3410,9 @@
 the currently set project root (<a href="../Set-PSScriptBuilderProjectRoot/"><code>Set-PSScriptBuilderProjectRoot</code></a>),
 falling back to the current PowerShell location. The target directory is created automatically if
 it doesn't exist yet.</p>
+<p>When the set project root is used and the current location lies outside of it, the cmdlet first
+writes a warning that names both directories. The warning does not change the target: the file is
+still written into the set project root. Use <code>-Path</code> to choose the directory.</p>
 <p>Fails with an error if the file already exists, unless <code>-Force</code> is specified.</p>
 <p>This cmdlet also supports <code>-WhatIf</code> and <code>-Confirm</code> (PowerShell's <code>ShouldProcess</code> pattern).</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>

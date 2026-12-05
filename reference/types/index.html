@@ -4605,17 +4605,17 @@ every collector (<code>PSScriptBuilderClassCollector</code>, <code>PSScriptBuild
 <tr>
 <td><code>IncludePaths</code></td>
 <td><code>string[]</code></td>
-<td>Directories scanned for source files</td>
+<td>Directories scanned for source files. A collector created by <code>New-PSScriptBuilderCollector</code> holds full paths; a relative value assigned to the property is resolved against the project root when the collector runs</td>
 </tr>
 <tr>
 <td><code>ExcludePaths</code></td>
 <td><code>string[]</code></td>
-<td>Directories excluded from scanning</td>
+<td>Directories excluded from scanning. Full paths, like <code>IncludePaths</code></td>
 </tr>
 <tr>
 <td><code>IncludeFiles</code></td>
 <td><code>string[]</code></td>
-<td>Specific files or patterns always included, bypassing path exclusion</td>
+<td>Specific files or patterns always included, bypassing path exclusion. Full paths, like <code>IncludePaths</code></td>
 </tr>
 <tr>
 <td><code>ExcludeFiles</code></td>

@@ -3404,12 +3404,14 @@
 
 
 <h1 id="get-psscriptbuilderconfiguration">Get-PSScriptBuilderConfiguration<a class="headerlink" href="#get-psscriptbuilderconfiguration" title="Permanent link">&para;</a></h1>
-<p>Retrieves the global PSScriptBuilder configuration.</p>
+<p>Retrieves the configuration of the current PSScriptBuilder project.</p>
 <h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p>Loads <code>psscriptbuilder.config.json</code> and returns it as a structured object with <code>ConfigFileName</code>,
-<code>Build</code>, and <code>Release</code> properties. See <a href="../../guides/configuration/#build-options-reference">Build Options Reference</a>
-and <a href="../../guides/configuration/#release-options-reference">Release Options Reference</a> for every
+<p>Loads <code>psscriptbuilder.config.json</code> and returns it as a structured object with <code>ProjectRoot</code>,
+<code>ConfigFilePath</code>, <code>ConfigFileName</code>, <code>Build</code>, and <code>Release</code> properties. See
+<a href="../../guides/configuration/#build-options-reference">Build Options Reference</a> and
+<a href="../../guides/configuration/#release-options-reference">Release Options Reference</a> for every
 field.</p>
+<p>The file is read at every call, so the result belongs to the project that applies to that call.</p>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3423,7 +3425,7 @@ field.</p>
 <tr>
 <td><code>-Flat</code></td>
 <td>switch</td>
-<td>Returns a single flat structure instead, with every property prefixed by category (<code>Release*</code>, <code>Build*</code>) — useful for tabular or diagnostic display.</td>
+<td>Returns a single flat structure instead: the project root and the path and name of the configuration file under their own names, then the release and build settings prefixed by category (<code>Release*</code>, <code>Build*</code>) — useful for tabular or diagnostic display.</td>
 </tr>
 </tbody>
 </table>
@@ -3449,15 +3451,18 @@ field.</p>
 </code></pre></div>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Name                           Value
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>----                           -----
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ReleaseDataFile                C:\Projects\MyProject\build\Release\psscriptbuilder.releasedata.json
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ReleaseBumpConfigFile          C:\Projects\MyProject\build\Release\psscriptbuilder.bumpconfig.json
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>BuildTemplatePath              C:\Projects\MyProject\build\Templates
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>BuildOutputPath                C:\Projects\MyProject\build\Output
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>BuildBackupPath                C:\Projects\MyProject\build\Output\Backup
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>BuildOrderedComponentsKey      ORDERED_COMPONENTS
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>BuildBackupEnabled             False
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>BuildSyntaxValidationEnabled   True
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>BuildWriteSourceMap            False
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ProjectRoot                    C:\Projects\MyProject
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>ConfigFilePath                 C:\Projects\MyProject\psscriptbuilder.config.json
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>ConfigFileName                 psscriptbuilder.config.json
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>ReleaseDataFile                C:\Projects\MyProject\build\Release\psscriptbuilder.releasedata.json
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>ReleaseBumpConfigFile          C:\Projects\MyProject\build\Release\psscriptbuilder.bumpconfig.json
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>BuildOutputPath                C:\Projects\MyProject\build\Output
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>BuildTemplatePath              C:\Projects\MyProject\build\Templates
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>BuildBackupPath                C:\Projects\MyProject\build\Output\Backup
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>BuildOrderedComponentsKey      ORDERED_COMPONENTS
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>BuildBackupEnabled             False
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>BuildSyntaxValidationEnabled   True
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>BuildWriteSourceMap            False
 </code></pre></div>
 <h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
 <p>Returns a <code>PSScriptBuilderConfiguration</code> object by default, or a
